@@ -11,7 +11,7 @@
  *   ipv6:     true | false(默认) —— 启用 IPv6(顶层 ipv6 + dns.ipv6)
  *   full:     true(默认) | false —— true 输出完整配置(合并 base), false 仅输出节点/分组/规则
  *   threshold:  非负整数(默认 0) —— filter 分组命中节点数低于该值时隐藏分组并清理引用
- *   groupemoji: true(默认) | false —— true 保留原始 emoji 组名; false 组名去 emoji、保留 icon
+ *   groupemoji: false(默认) | true —— false 组名去 emoji、保留 icon; true 保留原始 emoji 组名
  */
 const EXCLUDE_REMARKS = new RegExp("(GB|Traffic|Expire|Premium|频道|订阅|ISP|流量|到期|重置|用户|官网|Data Left|Remain:|Traffic:|Expir[ey]|(\\d[\\d.]*\\s*[MG]B[^\\dA-Za-z]+|[:：]\\s*)\\d[\\d.]*\\s*GB(?![\\dA-Za-z])|流量|剩[余餘]|[到过過效]期|重置|Reset|リセット|域名|机场|官网|本站|计划|面板|到期|套餐|更多|关注|购买|QQ|测试|客户端|续费|说明|网址|网站|(?:https?:\\/\\/[^\\s]+|www\\.[a-zA-Z0-9-]+\\.[a-zA-Z]{2,}|[a-zA-Z0-9-]+\\.(com|net|org|io|cn|xyz|me|top|site|online|tech|dev)))", "i");
 const EMOJI_RULES = [
@@ -4238,7 +4238,7 @@ function main(config) {
   const IPV6 = parseBoolean(ARGS.ipv6, false);
   const HAS_IPV6_ARG = Object.prototype.hasOwnProperty.call(ARGS, "ipv6");
   const MIN_GROUP_NODES = argInt(ARGS.threshold, 0);
-  const KEEP_GROUP_EMOJI = parseBoolean(ARGS.groupemoji, true);
+  const KEEP_GROUP_EMOJI = parseBoolean(ARGS.groupemoji, false);
 
   // main 可能在同一脚本实例中多次调用; 深拷贝避免 threshold/ipv6 修改常量数据。
   const selectedProfile = JSON.parse(JSON.stringify(PROFILES[profileKey]));

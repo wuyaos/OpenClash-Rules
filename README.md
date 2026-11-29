@@ -158,7 +158,7 @@ https://cdn.jsdelivr.net/gh/wuyaos/OpenClash-Rules@main/scripts/unified.js#profi
 | `full` | `true` | 是否合并仓库的基础配置；`false` 不合并基础配置，保留输入配置的其他字段，并生成策略组及规则。 |
 | `ipv6` | `false` | 设置顶层和 DNS 的 IPv6 开关；`full=false` 且未指定时保留输入配置的设置。 |
 | `threshold` | `0` | 当节点数组可用时，地区自动组匹配节点数低于该值则移除该组及其引用；`0` 不移除。 |
-| `groupemoji` | `true` | 设为 `false` 去除策略组名称中的 emoji。 |
+| `groupemoji` | `false` | 默认去除策略组名称中的 emoji、保留独立图标；设为 `true` 保留原始名称。 |
 
 多个参数用 `&` 连接。`full=true` 的基础配置依赖运行环境提供 YAML 解析器（例如 Sub-Store 的 `ProxyUtils.yaml`）；解析失败时不会合并基础配置，请查看运行日志。
 
