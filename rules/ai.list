@@ -1,3 +1,18 @@
+# TUN 模式下的独立 AI 客户端 / CLI（具体进程名；不匹配 node、python 等通用宿主）
+PROCESS-NAME,ChatGPT
+PROCESS-NAME,ChatGPT.exe
+PROCESS-NAME,Claude
+PROCESS-NAME,Claude.exe
+PROCESS-NAME,claude
+PROCESS-NAME,claude.exe
+PROCESS-NAME,Codex
+PROCESS-NAME,Codex.exe
+PROCESS-NAME,codex
+PROCESS-NAME,codex.exe
+PROCESS-NAME,agy.exe
+PROCESS-NAME,opencode
+PROCESS-NAME,opencode.exe
+
 # OpenAI / ChatGPT
 DOMAIN-KEYWORD,openai
 DOMAIN,chat.openai.com
@@ -56,6 +71,12 @@ DOMAIN-SUFFIX,deepmind.google
 DOMAIN-SUFFIX,notebooklm.google
 DOMAIN-SUFFIX,notebooklm.google.com
 DOMAIN-KEYWORD,alkalimakersuite-pa.clients6.google.com
+DOMAIN,aicode.googleapis.com
+DOMAIN,businessaicode.googleapis.com
+DOMAIN,cloudaicompanion.googleapis.com
+DOMAIN,cloudcode-pa.googleapis.com
+DOMAIN,daily-cloudcode-pa.googleapis.com
+DOMAIN-SUFFIX,jules.google
 
 # Microsoft Copilot / Bing
 DOMAIN,copilot.microsoft.com
@@ -101,6 +122,13 @@ DOMAIN-KEYWORD,augmentcode
 
 # Cursor
 DOMAIN-SUFFIX,cursor.sh
+DOMAIN-SUFFIX,cursor-cdn.com
+DOMAIN-SUFFIX,cursorapi.com
+DOMAIN-SUFFIX,cursorvm.com
+DOMAIN,agent-stores.s3.amazonaws.com
+DOMAIN,agent-stores.s3.us-east-1.amazonaws.com
+DOMAIN,anysphere-binaries.s3.us-east-1.amazonaws.com
+DOMAIN,cursor.blob.core.windows.net
 
 # Dify.AI
 DOMAIN-SUFFIX,dify.ai

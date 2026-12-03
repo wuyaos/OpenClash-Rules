@@ -2338,6 +2338,30 @@ const PROFILES = {
         "format": "text",
         "type": "http"
       },
+      "google_ai": {
+        "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/google-ai.yaml",
+        "path": "./ruleset/google_ai.yaml",
+        "behavior": "classical",
+        "interval": 86400,
+        "format": "yaml",
+        "type": "http"
+      },
+      "cursor": {
+        "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/cursor.yaml",
+        "path": "./ruleset/cursor.yaml",
+        "behavior": "classical",
+        "interval": 86400,
+        "format": "yaml",
+        "type": "http"
+      },
+      "windsurf": {
+        "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/windsurf.yaml",
+        "path": "./ruleset/windsurf.yaml",
+        "behavior": "classical",
+        "interval": 86400,
+        "format": "yaml",
+        "type": "http"
+      },
       "developer": {
         "url": "https://raw.githubusercontent.com/wuyaos/OpenClash-Rules/main/rules/developer.list",
         "path": "./ruleset/developer.list",
@@ -2535,6 +2559,9 @@ const PROFILES = {
       "RULE-SET,UnBan,🎯 全球直连,no-resolve",
       "RULE-SET,ai,🤖 AI,no-resolve",
       "RULE-SET,AI,🤖 AI,no-resolve",
+      "RULE-SET,google_ai,🤖 AI,no-resolve",
+      "RULE-SET,cursor,🤖 AI,no-resolve",
+      "RULE-SET,windsurf,🤖 AI,no-resolve",
       "RULE-SET,developer,👨‍💻 开发,no-resolve",
       "RULE-SET,Developer,👨‍💻 开发,no-resolve",
       "RULE-SET,Docker,👨‍💻 开发,no-resolve",
@@ -3116,6 +3143,30 @@ const PROFILES = {
         "format": "text",
         "type": "http"
       },
+      "google_ai": {
+        "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/google-ai.yaml",
+        "path": "./ruleset/google_ai.yaml",
+        "behavior": "classical",
+        "interval": 86400,
+        "format": "yaml",
+        "type": "http"
+      },
+      "cursor": {
+        "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/cursor.yaml",
+        "path": "./ruleset/cursor.yaml",
+        "behavior": "classical",
+        "interval": 86400,
+        "format": "yaml",
+        "type": "http"
+      },
+      "windsurf": {
+        "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/windsurf.yaml",
+        "path": "./ruleset/windsurf.yaml",
+        "behavior": "classical",
+        "interval": 86400,
+        "format": "yaml",
+        "type": "http"
+      },
       "developer": {
         "url": "https://raw.githubusercontent.com/wuyaos/OpenClash-Rules/main/rules/developer.list",
         "path": "./ruleset/developer.list",
@@ -3335,6 +3386,9 @@ const PROFILES = {
       "RULE-SET,UnBan,🎯 全球直连,no-resolve",
       "RULE-SET,ai,🤖 AI,no-resolve",
       "RULE-SET,AI,🤖 AI,no-resolve",
+      "RULE-SET,google_ai,🤖 AI,no-resolve",
+      "RULE-SET,cursor,🤖 AI,no-resolve",
+      "RULE-SET,windsurf,🤖 AI,no-resolve",
       "RULE-SET,developer,👨‍💻 开发,no-resolve",
       "RULE-SET,Developer,👨‍💻 开发,no-resolve",
       "RULE-SET,Docker,👨‍💻 开发,no-resolve",
@@ -3861,6 +3915,30 @@ const PROFILES = {
         "format": "text",
         "type": "http"
       },
+      "google_ai": {
+        "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/google-ai.yaml",
+        "path": "./ruleset/google_ai.yaml",
+        "behavior": "classical",
+        "interval": 86400,
+        "format": "yaml",
+        "type": "http"
+      },
+      "cursor": {
+        "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/cursor.yaml",
+        "path": "./ruleset/cursor.yaml",
+        "behavior": "classical",
+        "interval": 86400,
+        "format": "yaml",
+        "type": "http"
+      },
+      "windsurf": {
+        "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/clash/windsurf.yaml",
+        "path": "./ruleset/windsurf.yaml",
+        "behavior": "classical",
+        "interval": 86400,
+        "format": "yaml",
+        "type": "http"
+      },
       "developer": {
         "url": "https://raw.githubusercontent.com/wuyaos/OpenClash-Rules/main/rules/developer.list",
         "path": "./ruleset/developer.list",
@@ -4074,6 +4152,9 @@ const PROFILES = {
       "RULE-SET,UnBan,🎯 全球直连,no-resolve",
       "RULE-SET,ai,🤖 AI,no-resolve",
       "RULE-SET,AI,🤖 AI,no-resolve",
+      "RULE-SET,google_ai,🤖 AI,no-resolve",
+      "RULE-SET,cursor,🤖 AI,no-resolve",
+      "RULE-SET,windsurf,🤖 AI,no-resolve",
       "RULE-SET,developer,👨‍💻 开发,no-resolve",
       "RULE-SET,Developer,👨‍💻 开发,no-resolve",
       "RULE-SET,Docker,👨‍💻 开发,no-resolve",
