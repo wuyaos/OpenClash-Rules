@@ -26,3 +26,4 @@ DOMAIN-SUFFIX,xiaomi.com
 DOMAIN-SUFFIX,mi.com
 IP-CIDR6,2404:f4c0::/32,no-resolve
 DOMAIN,cdn.cnbj1.fds.api.mi-img.com
+DOMAIN-SUFFIX,llmapi.paratera.com
