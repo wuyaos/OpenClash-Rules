@@ -2008,6 +2008,7 @@ const PROFILES = {
         "icon": "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png",
         "proxies": [
           "🇺🇲 ‍美国自动",
+          "🇸🇬 狮城自动",
           "🇯🇵 日本自动",
           "🥇 手动选择1",
           "🥈 手动选择2"
@@ -2758,6 +2759,7 @@ const PROFILES = {
         "icon": "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png",
         "proxies": [
           "🇺🇲 ‍美国自动",
+          "🇸🇬 狮城自动",
           "🇯🇵 日本自动",
           "🥇 手动选择1",
           "🥈 手动选择2"
@@ -3589,6 +3591,7 @@ const PROFILES = {
         "icon": "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png",
         "proxies": [
           "🇺🇲 ‍美国自动",
+          "🇸🇬 狮城自动",
           "🇯🇵 日本自动",
           "🥇 手动选择1",
           "🥈 手动选择2"
