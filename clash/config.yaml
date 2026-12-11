@@ -3,8 +3,19 @@ allow-lan: true
 bind-address: '*'
 mode: rule
 external-controller: :9090
-unified-delay: true  # 更换延迟计算方式，去除握手等额外延迟
-tcp-concurrent: true # 启用 TCP 并发连接。这允许 Clash 同时建立多个 TCP
+unified-delay: false # 自动测速计入首次拨号和 TLS 握手，贴近网页冷连接。
+tcp-concurrent: true # 并发尝试同一目标的候选地址，使用最先成功的连接。
+
+tun: # 参数默认值；开关由客户端（Mihomo Party / OpenClash）自行控制
+  enable: false
+  stack: mixed # TCP 走系统协议栈降低首包延迟，UDP 保留 gvisor
+  mtu: 9000 # 大 MTU 减少用户态每包处理开销
+  auto-route: true
+  auto-detect-interface: true
+  strict-route: false # Windows 上 true 易断局域网/VPN
+  dns-hijack:
+    - any:53
+    - tcp://any:53 # 覆盖 TCP DNS 查询
 
 dns:
   enable: true # 开启 DNS 配置
@@ -16,24 +27,24 @@ dns:
   ipv6: false # IPv6 解析开关；避免网络不支持 IPv6 时拖慢首连
   cache-algorithm: arc
   respect-rules: true # DNS 服务器连接遵守规则；节点域名由 proxy-server-nameserver 负责引导
-  fallback-lazy-query: true # 仅在默认结果命中 fallback-filter 时查询海外 DNS
+  fallback-lazy-query: true # 未命中策略时，仅在默认解析失败、无地址或结果被过滤后查询备用 DNS。
   default-nameserver: # 基础 DNS，必须为 IP 形式
     - 223.5.5.5
     - 119.29.29.29
-  nameserver: # 默认国内 DNS；使用 IP DoH 避免解析 DNS 服务域名
-    - https://223.5.5.5/dns-query
-    - https://1.12.12.12/dns-query
+  nameserver: # 默认国内 DNS；IP DoH + #DIRECT 固定直连，不随规则绕行代理
+    - https://223.5.5.5/dns-query#DIRECT
+    - https://1.12.12.12/dns-query#DIRECT
   proxy-server-nameserver: # 节点域名必须在代理建立前通过国内 DNS 解析，避免启动循环
     - https://223.5.5.5/dns-query
     - https://1.12.12.12/dns-query
   nameserver-policy: # 国内低延迟解析；国外经规则代理查询可信 DNS，防止污染
-    "geosite:cn":
-      - https://223.5.5.5/dns-query
-      - https://1.12.12.12/dns-query
+    "geosite:cn": # 国内域名固定直连 DoH，不受规则变化影响
+      - https://223.5.5.5/dns-query#DIRECT
+      - https://1.12.12.12/dns-query#DIRECT
     "geosite:geolocation-!cn":
       - https://1.1.1.1/dns-query
       - https://doh.dns.sb/dns-query
-  fallback: # 未分类域名的国内结果命中 fallback-filter 后使用
+  fallback: # 为未分类域名保留备用解析，覆盖默认上游异常和可疑结果。
     - https://1.1.1.1/dns-query
     - https://doh.dns.sb/dns-query
   fallback-filter:
