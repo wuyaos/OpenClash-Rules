@@ -603,7 +603,7 @@ function main(config) {
     }
   }
   for (const [key, value] of Object.entries(config)) {
-    if (["proxies", "proxy-groups", "rule-providers", "rules"].includes(key)) continue;
+    if (["proxies", "proxy-groups", "rule-providers", "rules", "sub-rules", "listeners"].includes(key)) continue;
     if (key in ordered) continue;
     ordered[key] = value;
   }
@@ -719,8 +719,8 @@ function main(config) {
     subRules.push("GEOIP,CN,DIRECT,no-resolve");
     subRules.push("MATCH," + g17890Proxy);
 
-    ordered["sub-rules"] = Object.assign({}, ordered["sub-rules"] || {}, { "sub-port-ai": subRules });
-    ordered["listeners"] = Array.isArray(ordered["listeners"]) ? ordered["listeners"] : [];
+    ordered["sub-rules"] = { "sub-port-ai": subRules };
+    ordered["listeners"] = [];
     const usedPorts = new Set();
     for (const key of ["mixed-port", "port", "socks-port", "redir-port", "tproxy-port"]) {
       if (typeof ordered[key] === "number") usedPorts.add(ordered[key]);
