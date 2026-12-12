@@ -424,7 +424,8 @@ function toSubstoreRegexSpec(pattern) {
 
 // 参数化合并版: 多个 ini 的分组/规则打包为 PROFILES, 通过 #profile=... 切换;
 // ipv6/full 对齐 powerfullz 参数语义。operator(节点级) 仅一份 —— 各 ini 节点处理逻辑已验证一致。
-function buildUnifiedScriptContent(nodeOps, profileList, baseYaml) {
+function buildUnifiedScriptContent(nodeOps, profileList, baseYaml, options = {}) {
+  const defaultMultiport = Boolean(options.defaultMultiport);
   const banner = [
     "/*",
     " * Auto-generated from config/*.ini (merged)",
@@ -440,7 +441,9 @@ function buildUnifiedScriptContent(nodeOps, profileList, baseYaml) {
     " *   full:     true(默认) | false —— true 输出完整配置(合并 base), false 仅输出节点/分组/规则",
     " *   threshold:  非负整数(默认 0) —— filter 分组命中节点数低于该值时隐藏分组并清理引用",
     " *   groupemoji: false(默认) | true —— false 组名去 emoji、保留 icon; true 保留原始 emoji 组名",
-    " *   multiport:  false(默认) | true —— true 启用三端口(7890 主规则 + 17890 AI/开发/刮削独立子规则 + 27890 纯代理直通)",
+    defaultMultiport
+      ? " *   multiport:  true(默认) | false —— 默认启用三端口(7890 主规则 + 17890 AI/开发/刮削独立子规则 + 27890 纯代理直通)"
+      : " *   multiport:  false(默认) | true —— true 启用三端口(7890 主规则 + 17890 AI/开发/刮削独立子规则 + 27890 纯代理直通)",
     " */",
   ].join("\n");
 
@@ -527,7 +530,7 @@ function main(config) {
   const HAS_IPV6_ARG = Object.prototype.hasOwnProperty.call(ARGS, "ipv6");
   const MIN_GROUP_NODES = argInt(ARGS.threshold, 0);
   const KEEP_GROUP_EMOJI = parseBoolean(ARGS.groupemoji, false);
-  const MULTIPORT = parseBoolean(ARGS.multiport, false);
+  const MULTIPORT = parseBoolean(ARGS.multiport, ${defaultMultiport});
 
   // main 可能在同一脚本实例中多次调用; 深拷贝避免 threshold/ipv6 修改常量数据。
   const selectedProfile = JSON.parse(JSON.stringify(PROFILES[profileKey]));
@@ -779,8 +782,12 @@ function main() {
   const profiles = targets.map(generateOne);
   const firstProfile = profiles[0];
   const out = path.join(OUTPUT_DIR, "unified.js");
-  fs.writeFileSync(out, buildUnifiedScriptContent(firstProfile.nodeOps, profiles, firstProfile.baseYaml), "utf8");
+  fs.writeFileSync(out, buildUnifiedScriptContent(firstProfile.nodeOps, profiles, firstProfile.baseYaml, { defaultMultiport: false }), "utf8");
   console.log(`[unified] config/*.ini -> ${path.relative(ROOT, out)} (profiles=${profiles.map((item) => item.key).join(",")})`);
+
+  const outMp = path.join(OUTPUT_DIR, "unified-multiport.js");
+  fs.writeFileSync(outMp, buildUnifiedScriptContent(firstProfile.nodeOps, profiles, firstProfile.baseYaml, { defaultMultiport: true }), "utf8");
+  console.log(`[unified] config/*.ini -> ${path.relative(ROOT, outMp)} (default=general+multiport)`);
 }
 
 main();
