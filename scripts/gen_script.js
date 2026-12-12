@@ -440,6 +440,7 @@ function buildUnifiedScriptContent(nodeOps, profileList, baseYaml) {
     " *   full:     true(默认) | false —— true 输出完整配置(合并 base), false 仅输出节点/分组/规则",
     " *   threshold:  非负整数(默认 0) —— filter 分组命中节点数低于该值时隐藏分组并清理引用",
     " *   groupemoji: false(默认) | true —— false 组名去 emoji、保留 icon; true 保留原始 emoji 组名",
+    " *   multiport:  false(默认) | true —— true 启用三端口(7890 主规则 + 17890 AI/开发/刮削独立子规则 + 27890 纯代理直通)",
     " */",
   ].join("\n");
 
@@ -526,6 +527,7 @@ function main(config) {
   const HAS_IPV6_ARG = Object.prototype.hasOwnProperty.call(ARGS, "ipv6");
   const MIN_GROUP_NODES = argInt(ARGS.threshold, 0);
   const KEEP_GROUP_EMOJI = parseBoolean(ARGS.groupemoji, false);
+  const MULTIPORT = parseBoolean(ARGS.multiport, false);
 
   // main 可能在同一脚本实例中多次调用; 深拷贝避免 threshold/ipv6 修改常量数据。
   const selectedProfile = JSON.parse(JSON.stringify(PROFILES[profileKey]));
@@ -613,6 +615,125 @@ function main(config) {
   if (FULL || HAS_IPV6_ARG) {
     ordered["ipv6"] = IPV6;
     if (ordered.dns && typeof ordered.dns === "object") ordered.dns.ipv6 = IPV6;
+  }
+
+  if (MULTIPORT) {
+    const existingGroupNames = new Set(generatedProxyGroups.map((g) => g && g.name).filter(Boolean));
+    const pickExisting = (candidates) => candidates.filter((n) => existingGroupNames.has(n));
+    const label = (emoji, text) => (KEEP_GROUP_EMOJI ? emoji + " " + text : text);
+    const QURE = "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/";
+
+    const g17890Ai = label("🎯", "17890-AI");
+    const g17890Proxy = label("🎯", "17890-代理");
+    const g17890ScraperJp = label("🎯", "17890-刮削");
+    const g17890ScraperNoJp = label("🎯", "17890-刮削nojp");
+    const g27890Direct = label("🌐", "27890纯代理");
+
+    const autoJp = pickExisting(["日本自动", "🇯🇵 日本自动"]);
+    const autoSg = pickExisting(["狮城自动", "🇸🇬 狮城自动"]);
+    const autoUs = pickExisting(["美国自动", "🇺🇸 美国自动"]);
+    const autoAll = pickExisting(["自动选择", "♻️ 自动选择"]);
+    const autoFallback = pickExisting(["故障转移", "🔯 故障转移"]);
+    const autoLb = pickExisting(["负载均衡", "⚖️ 负载均衡"]);
+    const autoLbNoJp = pickExisting(["负载均衡 非日本", "⚖️ 负载均衡 非日本"]);
+    const autoOthers = pickExisting([
+      "香港自动", "🇭🇰 香港自动",
+      "台湾自动", "🇹🇼 台湾自动",
+      "中国自动", "🇨🇳 中国自动",
+      "其他", "🌐 其他",
+    ]);
+
+    const multiportGroups = [
+      {
+        name: g17890Ai,
+        type: "select",
+        icon: QURE + "AI.png",
+        proxies: [...autoUs, ...autoSg, ...autoJp, ...autoAll],
+        "include-all": true,
+        filter: "^(?!.*ℹ(?:️)?).*$",
+        "exclude-filter": "香港|🇭🇰|HK|澳门|🇲🇴|MO|中国|🇨🇳|俄|🇷🇺|RU|0\\.1倍|0\\.01倍|下载",
+      },
+      {
+        name: g17890Proxy,
+        type: "select",
+        icon: QURE + "Proxy.png",
+        proxies: [...autoJp, ...autoSg, ...autoUs, ...autoAll, ...autoFallback, ...autoLb, ...autoOthers],
+        "include-all": true,
+        filter: "^(?!.*ℹ(?:️)?).*$",
+      },
+      {
+        name: g17890ScraperJp,
+        type: "select",
+        icon: QURE + "Japan.png",
+        proxies: [...autoJp],
+        "include-all": true,
+        filter: "^(?!.*ℹ(?:️)?).*(日本|🇯🇵|JP|Japan)",
+      },
+      {
+        name: g17890ScraperNoJp,
+        type: "select",
+        icon: QURE + "Media.png",
+        proxies: [...autoLbNoJp, ...autoSg, ...autoUs, ...autoOthers],
+        "include-all": true,
+        filter: "^(?!.*ℹ(?:️)?).*$",
+        "exclude-filter": "日本|🇯🇵|JP|Japan",
+      },
+      {
+        name: g27890Direct,
+        type: "select",
+        icon: QURE + "Global.png",
+        proxies: [...autoJp, ...autoSg, ...autoUs, ...autoAll, ...autoFallback, ...autoLb, ...autoOthers],
+        "include-all": true,
+        filter: "^(?!.*ℹ(?:️)?).*$",
+      },
+    ];
+
+    const selectIdx = generatedProxyGroups.findIndex((g) => g && (g.name === "节点选择" || g.name === "🚀 节点选择"));
+    generatedProxyGroups.splice(selectIdx >= 0 ? selectIdx + 1 : 0, 0, ...multiportGroups);
+
+    // 同步将主规则中的 Google 规则集归入 AI 组
+    const mainAiGroup = generatedProxyGroups.find((g) => g && (g.name === "AI" || g.name === "🤖 AI"));
+    if (mainAiGroup) {
+      ordered["rules"] = generatedRules.map((r) =>
+        typeof r === "string" && r.startsWith("RULE-SET,Google,")
+          ? "RULE-SET,Google," + mainAiGroup.name + ",no-resolve"
+          : r
+      );
+    }
+
+    const providers = generatedRuleProviders && typeof generatedRuleProviders === "object" ? generatedRuleProviders : {};
+    const hasProvider = (id) => Object.prototype.hasOwnProperty.call(providers, id);
+    const subRules = [];
+    const addRs = (id, target) => {
+      if (hasProvider(id)) subRules.push("RULE-SET," + id + "," + target + ",no-resolve");
+    };
+
+    addRs("LocalAreaNetwork", "DIRECT");
+    subRules.push("GEOIP,LAN,DIRECT,no-resolve");
+    for (const id of ["ai", "AI", "google_ai", "cursor", "windsurf", "Ai", "Google"]) addRs(id, g17890Ai);
+    addRs("scraper_jp", g17890ScraperJp);
+    addRs("scraper_nojp", g17890ScraperNoJp);
+    for (const id of ["developer", "Developer", "Docker", "JetBrains", "ProxyGFWlist", "ProxyLite"]) addRs(id, g17890Proxy);
+    addRs("ChinaDomain", "DIRECT");
+    addRs("ChinaIp", "DIRECT");
+    subRules.push("GEOIP,CN,DIRECT,no-resolve");
+    subRules.push("MATCH," + g17890Proxy);
+
+    ordered["sub-rules"] = Object.assign({}, ordered["sub-rules"] || {}, { "sub-port-ai": subRules });
+    ordered["listeners"] = Array.isArray(ordered["listeners"]) ? ordered["listeners"] : [];
+    const usedPorts = new Set();
+    for (const key of ["mixed-port", "port", "socks-port", "redir-port", "tproxy-port"]) {
+      if (typeof ordered[key] === "number") usedPorts.add(ordered[key]);
+    }
+    for (const l of ordered["listeners"]) {
+      if (l && typeof l.port === "number") usedPorts.add(l.port);
+    }
+    if (!usedPorts.has(17890)) {
+      ordered["listeners"].push({ name: "port-ai", type: "mixed", port: 17890, listen: "0.0.0.0", rule: "sub-port-ai" });
+    }
+    if (!usedPorts.has(27890)) {
+      ordered["listeners"].push({ name: "port-direct", type: "mixed", port: 27890, listen: "0.0.0.0", proxy: g27890Direct });
+    }
   }
 
   return ordered;
