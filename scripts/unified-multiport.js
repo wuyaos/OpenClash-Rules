@@ -4513,6 +4513,7 @@ function main(config) {
 
     addRs("LocalAreaNetwork", "DIRECT");
     subRules.push("GEOIP,LAN,DIRECT,no-resolve");
+    addRs("custom_direct", "DIRECT");
     for (const id of ["ai", "AI", "google_ai", "cursor", "windsurf", "Ai", "Google"]) addRs(id, g17890Ai);
     addRs("scraper_jp", g17890ScraperJp);
     addRs("scraper_nojp", g17890ScraperNoJp);
